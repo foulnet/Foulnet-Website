@@ -10,22 +10,14 @@
 <meta property="og:title" content="FOULNET — Skate · Music · Content">
 <meta property="og:description" content="Skate-Videos, Musik und handgemachte Produkte aus Hamm.">
 <meta property="og:locale" content="de_DE">
-
-<script>
-document.documentElement.className += ' js';
-</script>
+<script>document.documentElement.className += ' js';</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-
-*,*::before,*::after{
-  box-sizing:border-box;
-  margin:0;
-  padding:0
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 html{
   -webkit-text-size-adjust:100%;
@@ -41,12 +33,9 @@ html{
   --red:#e8132a;
   --yel:#f5c11a;
   --glass:rgba(8,8,8,.72);
-
   --head:'Barlow Condensed',sans-serif;
   --mono:'DM Mono',monospace;
-
   --ease:cubic-bezier(.2,.7,.2,1);
-
   --banner-pos:50% 28%;
 }
 
@@ -108,9 +97,7 @@ button{
   left:8px
 }
 
-
 /* NAV */
-
 .nav{
   position:fixed;
   top:0;
@@ -163,9 +150,7 @@ button{
   opacity:1
 }
 
-
 /* HERO */
-
 .hero{
   position:relative;
   height:88vh;
@@ -195,14 +180,12 @@ button{
   content:'';
   position:absolute;
   inset:0;
-
   background:
     linear-gradient(
       to bottom,
       rgba(8,8,8,.55) 0,
       rgba(8,8,8,0) 22%
     ),
-
     linear-gradient(
       to top,
       rgba(8,8,8,.94) 0,
@@ -238,9 +221,7 @@ button{
   margin-left:-.04em
 }
 
-
 /* SECTIONS */
-
 .sec{
   padding:clamp(64px,9vw,128px) 0
 }
@@ -277,27 +258,39 @@ button{
   margin-bottom:12px
 }
 
-
 /* MUSIC */
-
 .music{
   display:grid;
-  gap:28px
+  gap:32px
 }
 
 .music h3{
   font-family:var(--head);
   font-weight:900;
-  font-size:clamp(56px,13vw,190px);
-  line-height:.85;
+  font-size:clamp(46px,9.5vw,136px);
+  line-height:.88;
   text-transform:uppercase;
-  letter-spacing:-.01em
+  letter-spacing:-.01em;
+  max-width:14ch
 }
 
 .music-side p{
   color:var(--mute);
-  margin-bottom:22px;
+  margin-bottom:20px;
   max-width:36ch
+}
+
+.spotify-preview{
+  margin-bottom:22px;
+  border:1px solid var(--line);
+  background:#121212;
+  overflow:hidden
+}
+
+.spotify-preview iframe{
+  display:block;
+  width:100%;
+  border:0
 }
 
 .btn{
@@ -343,40 +336,21 @@ button{
   border-color:var(--ink)
 }
 
-.spotify-player{
-  margin-top:24px;
-  max-width:620px;
-  overflow:hidden;
-  border-radius:12px
-}
-
-.spotify-player iframe{
-  display:block;
-  width:100%;
-  border:0
-}
-
 @media(max-width:599px){
-
   .music-side .btn{
     width:100%
   }
-
 }
 
 @media(min-width:900px){
-
   .music{
-    grid-template-columns:1.5fr 1fr;
+    grid-template-columns:1.35fr 1fr;
     align-items:end;
     gap:64px
   }
-
 }
 
-
 /* VIDEO CAROUSEL */
-
 .vc-view{
   overflow:hidden;
   touch-action:pan-y;
@@ -461,7 +435,7 @@ button{
   font-size:clamp(24px,3.4vw,44px);
   line-height:1.02;
   text-transform:uppercase;
-  max-width:22ch
+  max-width:24ch
 }
 
 .vc-ctrl{
@@ -528,7 +502,6 @@ button{
 }
 
 @media(min-width:900px){
-
   .vc-track{
     gap:20px
   }
@@ -536,12 +509,9 @@ button{
   .vc-slide{
     flex-basis:78%
   }
-
 }
 
-
 /* SHOP */
-
 .lead{
   color:var(--mute);
   margin:-20px 0 clamp(28px,4vw,48px);
@@ -554,13 +524,11 @@ button{
 }
 
 @media(min-width:900px){
-
   .shop{
     grid-template-columns:1fr 1fr;
     gap:64px;
     align-items:start
   }
-
 }
 
 .prod-media{
@@ -574,17 +542,6 @@ button{
   aspect-ratio:1/1;
   background:#111;
   overflow:hidden
-}
-
-.prod-main img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .8s var(--ease)
-}
-
-.prod-main:hover img{
-  transform:scale(1.03)
 }
 
 .tag{
@@ -636,30 +593,30 @@ button{
   margin-bottom:20px
 }
 
+.pay-note{
+  margin-top:40px;
+  font-size:11px;
+  letter-spacing:.12em;
+  color:var(--mute);
+  text-transform:uppercase
+}
 
 /* WINTER EDITION */
-
 .coming-soon{
   width:100%;
   height:100%;
   min-height:360px;
-
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-
   text-align:center;
-
   font-family:var(--head);
   font-weight:900;
-
   font-size:clamp(42px,9vw,100px);
   line-height:.82;
-
   letter-spacing:.02em;
   text-transform:uppercase;
-
   background:
     linear-gradient(
       135deg,
@@ -667,9 +624,7 @@ button{
       #181818 50%,
       #0d0d0d 100%
     );
-
   color:var(--ink);
-
   position:relative;
   overflow:hidden
 }
@@ -711,29 +666,15 @@ button{
   margin-top:28px
 }
 
-.pay-note{
-  margin-top:40px;
-  font-size:11px;
-  letter-spacing:.12em;
-  color:var(--mute);
-  text-transform:uppercase
-}
-
-
 /* SOCIALS */
-
 .soc a{
   display:flex;
   align-items:baseline;
   justify-content:space-between;
   gap:16px;
-
   padding:clamp(18px,3vw,30px) 0;
-
   border-top:1px solid var(--line);
-
   text-decoration:none;
-
   transition:padding .35s var(--ease)
 }
 
@@ -765,9 +706,7 @@ button{
   color:var(--red)
 }
 
-
 /* FOOTER */
-
 .foot{
   padding:clamp(40px,6vw,80px) 0 28px;
   overflow:hidden;
@@ -822,9 +761,7 @@ button{
   padding:12px 0
 }
 
-
-/* LEGAL */
-
+/* LEGAL OVERLAYS */
 .legal{
   display:none;
   position:fixed;
@@ -842,12 +779,9 @@ button{
   position:sticky;
   top:0;
   z-index:2;
-
   background:var(--glass);
-
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
-
   border-bottom:1px solid var(--line)
 }
 
@@ -906,9 +840,7 @@ button{
   color:var(--red)
 }
 
-
 /* LIGHTBOX */
-
 .lb{
   display:none;
   position:fixed;
@@ -941,15 +873,11 @@ button{
   font-size:18px
 }
 
-
 /* REVEAL */
-
 .js .rv{
   opacity:0;
   transform:translateY(16px);
-  transition:
-    opacity .8s var(--ease),
-    transform .8s var(--ease)
+  transition:opacity .8s var(--ease),transform .8s var(--ease)
 }
 
 .js .rv.in{
@@ -958,7 +886,6 @@ button{
 }
 
 @media(prefers-reduced-motion:reduce){
-
   html{
     scroll-behavior:auto
   }
@@ -972,50 +899,29 @@ button{
     opacity:1!important;
     transform:none!important
   }
-
 }
-
 </style>
 </head>
 
 <body id="top">
 
-<a class="skip" href="#main">
-  Zum Inhalt springen
-</a>
-
+<a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="nav" id="nav">
-
   <div class="wrap nav-in">
 
-    <a class="brand" href="#top">
-      FOULNET
-    </a>
+    <a class="brand" href="#top">FOULNET</a>
 
     <nav class="nav-links" aria-label="Hauptnavigation">
-
-      <a href="#videos">
-        Videos
-      </a>
-
-      <a href="#musik">
-        Musik
-      </a>
-
-      <a href="#shop">
-        Shop
-      </a>
-
+      <a href="#musik">Musik</a>
+      <a href="#videos">Videos</a>
+      <a href="#shop">Shop</a>
     </nav>
 
   </div>
-
 </header>
 
-
 <!-- HERO -->
-
 <section class="hero" id="hero" aria-label="FOULNET">
 
   <img
@@ -1030,111 +936,64 @@ button{
   <div class="wrap hero-in">
 
     <div class="hero-top">
-
-      <span>
-        Skate · Music · Content
-      </span>
-
-      <span>
-        Hamm / NRW
-      </span>
-
+      <span>Skate · Music · Content</span>
+      <span>Hamm / NRW</span>
     </div>
 
-    <h1 class="logo">
-      FOULNET
-    </h1>
+    <h1 class="logo">FOULNET</h1>
 
   </div>
 
 </section>
 
-
 <main id="main">
 
-
 <!-- MUSIK -->
-
-<section
-  class="sec"
-  id="musik"
-  aria-labelledby="h-musik"
->
+<section class="sec" id="musik" aria-labelledby="h-musik">
 
   <div class="wrap">
 
     <h2 class="sh" id="h-musik">
-
-      <b>
-        01
-      </b>
-
-      <span>
-        Musik
-      </span>
-
+      <b>01</b>
+      <span>Musik</span>
       <i></i>
-
     </h2>
-
 
     <div class="music rv">
 
       <div>
 
-        <span class="kick">
-          Neuester Song
-        </span>
+        <span class="kick">Neuester Song</span>
 
-        <h3>
-          Darf man heute noch träumen?
-        </h3>
-
-
-        <!-- SPOTIFY COVER + PLAYER -->
-
-        <div class="spotify-player">
-
-          <iframe
-            src="https://open.spotify.com/embed/track/1Isg6toSXy6zoqIZqlh3Em?utm_source=generator"
-            width="100%"
-            height="152"
-            frameborder="0"
-            allowfullscreen=""
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-            title="Darf man heute noch träumen? auf Spotify anhören"
-          ></iframe>
-
-        </div>
+        <h3>Darf man heute noch träumen?</h3>
 
       </div>
 
-
       <div class="music-side">
 
-        <p>
-          Die neue Single von FOULNET.
-        </p>
+        <p>Die neue Single von FOULNET — direkt hier reinhören oder auf deiner Plattform streamen.</p>
 
+        <!-- SPOTIFY COVER & HÖRPROBE -->
+        <div class="spotify-preview">
+          <iframe
+            title="Spotify Hörprobe: Darf man heute noch träumen? von FOULNET"
+            src="https://open.spotify.com/embed/track/1Isg6toSXy6zoqIZqlh3Em?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
 
         <a
           class="btn"
-          href="https://open.spotify.com/track/1Isg6toSXy6zoqIZqlh3Em"
+          href="https://open.spotify.com/track/1Isg6toSXy6zoqIZqlh3Em?si=ENnliUmOT1O507JyxMIVzQ&utm_source=copy-link"
           target="_blank"
           rel="noopener"
         >
-
-          <span>
-            Anhören auf Spotify
-          </span>
-
-          <span aria-hidden="true">
-            →
-          </span>
-
+          <span>Anhören auf Spotify</span>
+          <span aria-hidden="true">→</span>
         </a>
-
 
         <div class="music-links">
 
@@ -1146,7 +1005,6 @@ button{
             Apple Music
           </a>
 
-
           <a
             href="https://link.deezer.com/s/358lgo8vGNPu7WtrzCUay"
             target="_blank"
@@ -1155,13 +1013,20 @@ button{
             Deezer
           </a>
 
-
           <a
             href="https://music.amazon.co.uk/tracks/B0HTFNFJVJ/?ref=dm_sh_NLODWC9gQXUP7Ufhhelo0b0as"
             target="_blank"
             rel="noopener"
           >
             Amazon Music
+          </a>
+
+          <a
+            href="https://youtu.be/gpUtbnhdzTc"
+            target="_blank"
+            rel="noopener"
+          >
+            Musikvideo (YouTube)
           </a>
 
         </div>
@@ -1174,9 +1039,7 @@ button{
 
 </section>
 
-
 <!-- VIDEOS -->
-
 <section
   class="sec"
   id="videos"
@@ -1187,19 +1050,10 @@ button{
   <div class="wrap">
 
     <h2 class="sh" id="h-videos">
-
-      <b>
-        02
-      </b>
-
-      <span>
-        Videos
-      </span>
-
+      <b>02</b>
+      <span>Videos</span>
       <i></i>
-
     </h2>
-
 
     <div class="rv">
 
@@ -1210,26 +1064,59 @@ button{
         aria-label="FOULNET Videos"
       >
 
-        <div
-          class="vc-track"
-          id="vcTrack"
-        >
+        <div class="vc-track" id="vcTrack">
 
-
-          <!-- NEUESTES VIDEO -->
-
+          <!-- NEUESTES VIDEO / MUSIKVIDEO -->
           <a
             class="vc-slide on"
-            href="https://youtu.be/5m2k6ZDzklg"
-            data-id="5m2k6ZDzklg"
+            href="https://youtu.be/gpUtbnhdzTc"
+            data-id="gpUtbnhdzTc"
           >
 
             <div class="vc-thumb">
 
               <img
-                src="https://img.youtube.com/vi/5m2k6ZDzklg/maxresdefault.jpg"
-                data-fallback="https://img.youtube.com/vi/5m2k6ZDzklg/hqdefault.jpg"
+                src="https://img.youtube.com/vi/gpUtbnhdzTc/maxresdefault.jpg"
+                data-fallback="https://img.youtube.com/vi/gpUtbnhdzTc/hqdefault.jpg"
                 alt="Vorschaubild: foulnet - Darf man heute noch träumen?"
+                width="1280"
+                height="720"
+                draggable="false"
+              >
+
+              <span class="vc-play">
+                ▶ Musikvideo auf YouTube öffnen
+              </span>
+
+            </div>
+
+            <div class="vc-meta">
+
+              <span class="kick">
+                Neuestes Video · Musikvideo
+              </span>
+
+              <h3>
+                foulnet - Darf man heute noch träumen?
+              </h3>
+
+            </div>
+
+          </a>
+
+          <!-- ALTES VIDEO -->
+          <a
+            class="vc-slide"
+            href="https://youtu.be/A04Da7sx46g"
+            data-id="A04Da7sx46g"
+          >
+
+            <div class="vc-thumb">
+
+              <img
+                src="https://img.youtube.com/vi/A04Da7sx46g/maxresdefault.jpg"
+                data-fallback="https://img.youtube.com/vi/A04Da7sx46g/hqdefault.jpg"
+                alt="Vorschaubild: Von Spot zu Spot... | Hamm street session"
                 width="1280"
                 height="720"
                 draggable="false"
@@ -1241,24 +1128,21 @@ button{
 
             </div>
 
-
             <div class="vc-meta">
 
               <span class="kick">
-                Neuestes Video
+                Archiv
               </span>
 
               <h3>
-                foulnet - Darf man heute noch träumen?
+                Von Spot zu Spot... | Hamm street session
               </h3>
 
             </div>
 
           </a>
 
-
           <!-- ALTES VIDEO -->
-
           <a
             class="vc-slide"
             href="https://youtu.be/kP3KevqRuFk"
@@ -1282,7 +1166,6 @@ button{
 
             </div>
 
-
             <div class="vc-meta">
 
               <span class="kick">
@@ -1297,9 +1180,7 @@ button{
 
           </a>
 
-
           <!-- ALTES VIDEO -->
-
           <a
             class="vc-slide"
             href="https://youtu.be/v42JXbRKiso"
@@ -1323,7 +1204,6 @@ button{
 
             </div>
 
-
             <div class="vc-meta">
 
               <span class="kick">
@@ -1338,11 +1218,9 @@ button{
 
           </a>
 
-
         </div>
 
       </div>
-
 
       <div class="vc-ctrl">
 
@@ -1373,8 +1251,14 @@ button{
             aria-label="Video 3"
           ></button>
 
-        </div>
+          <button
+            class="vc-dot"
+            type="button"
+            data-i="3"
+            aria-label="Video 4"
+          ></button>
 
+        </div>
 
         <div class="vc-nav">
 
@@ -1383,7 +1267,7 @@ button{
             id="vcCount"
             aria-live="polite"
           >
-            01 / 03
+            01 / 04
           </span>
 
           <button
@@ -1414,9 +1298,7 @@ button{
 
 </section>
 
-
 <!-- SHOP -->
-
 <section
   class="sec"
   id="shop"
@@ -1427,30 +1309,18 @@ button{
   <div class="wrap">
 
     <h2 class="sh" id="h-shop">
-
-      <b>
-        03
-      </b>
-
-      <span>
-        Shop
-      </span>
-
+      <b>03</b>
+      <span>Shop</span>
       <i></i>
-
     </h2>
-
 
     <p class="lead rv">
       Von Hand gemacht in Hamm. Begrenzte Auflage.
     </p>
 
-
     <div class="shop">
 
-
       <!-- SKATEWAX WINTER EDITION -->
-
       <article class="prod rv">
 
         <div class="prod-media">
@@ -1462,7 +1332,6 @@ button{
           <span class="tag r">
             N° 01
           </span>
-
 
           <div
             class="prod-main"
@@ -1488,7 +1357,6 @@ button{
 
         </div>
 
-
         <div class="prod-body">
 
           <span class="prod-kick">
@@ -1508,9 +1376,7 @@ button{
 
       </article>
 
-
       <!-- KERZE WINTER EDITION -->
-
       <article class="prod rv">
 
         <div class="prod-media">
@@ -1522,7 +1388,6 @@ button{
           <span class="tag r">
             N° 02
           </span>
-
 
           <div
             class="prod-main"
@@ -1548,7 +1413,6 @@ button{
 
         </div>
 
-
         <div class="prod-body">
 
           <span class="prod-kick">
@@ -1568,9 +1432,7 @@ button{
 
       </article>
 
-
     </div>
-
 
     <p class="pay-note rv">
       Zahlung über Stripe, Versand wird im Bestellvorgang berechnet.
@@ -1580,9 +1442,7 @@ button{
 
 </section>
 
-
 <!-- SOCIALS -->
-
 <section
   class="sec"
   id="socials"
@@ -1593,30 +1453,19 @@ button{
   <div class="wrap">
 
     <h2 class="sh" id="h-soc">
-
-      <b>
-        04
-      </b>
-
-      <span>
-        Socials
-      </span>
-
+      <b>04</b>
+      <span>Socials</span>
       <i></i>
-
     </h2>
-
 
     <ul class="soc rv">
 
       <li>
-
         <a
           href="https://www.youtube.com/@Foulnet"
           target="_blank"
           rel="noopener"
         >
-
           <span class="n">
             YouTube
           </span>
@@ -1624,20 +1473,15 @@ button{
           <span class="h">
             @Foulnet ↗
           </span>
-
         </a>
-
       </li>
 
-
       <li>
-
         <a
           href="https://www.instagram.com/lfoulnet"
           target="_blank"
           rel="noopener"
         >
-
           <span class="n">
             Instagram
           </span>
@@ -1645,9 +1489,7 @@ button{
           <span class="h">
             @lfoulnet ↗
           </span>
-
         </a>
-
       </li>
 
     </ul>
@@ -1656,12 +1498,9 @@ button{
 
 </section>
 
-
 </main>
 
-
 <!-- FOOTER -->
-
 <footer class="foot">
 
   <div class="wrap">
@@ -1672,7 +1511,6 @@ button{
     >
       FOULNET
     </div>
-
 
     <div class="foot-row">
 
@@ -1701,7 +1539,6 @@ button{
 
       </div>
 
-
       <div class="foot-meta">
         © 2026 FOULNET · Hamm / NRW
       </div>
@@ -1712,9 +1549,7 @@ button{
 
 </footer>
 
-
 <!-- IMPRESSUM -->
-
 <div
   class="legal"
   id="legal-impressum"
@@ -1725,7 +1560,6 @@ button{
 >
 
   <div class="legal-bar">
-
     <div class="wrap">
 
       <button
@@ -1737,9 +1571,7 @@ button{
       </button>
 
     </div>
-
   </div>
-
 
   <div class="legal-wrap">
 
@@ -1757,7 +1589,6 @@ button{
       59063 Hamm
     </p>
 
-
     <h3>
       Kontakt
     </h3>
@@ -1768,7 +1599,6 @@ button{
         uschokaufjagd@gmail.com
       </a>
     </p>
-
 
     <h3>
       Hinweis zur Verantwortlichkeit
@@ -1788,9 +1618,7 @@ button{
 
 </div>
 
-
 <!-- DATENSCHUTZ -->
-
 <div
   class="legal"
   id="legal-datenschutz"
@@ -1816,7 +1644,6 @@ button{
 
   </div>
 
-
   <div class="legal-wrap">
 
     <h2 id="t-datenschutz">
@@ -1837,7 +1664,6 @@ button{
       </a>
     </p>
 
-
     <h3>
       2. Hosting
     </h3>
@@ -1849,7 +1675,6 @@ button{
       (IP-Adresse, Browsertyp, Betriebssystem, Referrer-URL, Datum/Uhrzeit).
       Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
     </p>
-
 
     <h3>
       3. Externe Dienste
@@ -1868,11 +1693,10 @@ button{
       </a>
     </p>
 
-
     <p>
       <strong>Spotify AB:</strong>
-      Die Spotify-Vorschau wird direkt über den Spotify-Player eingebunden.
-      Es gelten die Datenschutzbestimmungen von Spotify:
+      Die eingebettete Spotify-Vorschau lädt Inhalte von Spotify-Servern.
+      Es gelten deren Datenschutzbestimmungen:
       <a
         href="https://www.spotify.com/de/legal/privacy-policy/"
         target="_blank"
@@ -1881,7 +1705,6 @@ button{
         spotify.com/legal/privacy-policy
       </a>
     </p>
-
 
     <p>
       <strong>Stripe Payments Europe Ltd.:</strong>
@@ -1897,14 +1720,12 @@ button{
       Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
     </p>
 
-
     <p>
       <strong>Google Fonts:</strong>
       Diese Seite lädt Schriften von Google Fonts (Google LLC).
       Dabei wird deine IP-Adresse an Google-Server übermittelt.
       Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
     </p>
-
 
     <h3>
       4. Deine Rechte
@@ -1921,7 +1742,6 @@ button{
       </a>
     </p>
 
-
     <p>
       Zuständige Aufsichtsbehörde:
       Landesbeauftragte für Datenschutz und Informationsfreiheit NRW —
@@ -1934,14 +1754,13 @@ button{
       </a>
     </p>
 
-
     <h3>
       5. Cookies
     </h3>
 
     <p>
       Diese Website setzt keine eigenen Cookies.
-      Externe Dienste können eigene Cookies setzen,
+      Externe Dienste (Spotify, Google Fonts) können eigene Cookies setzen,
       auf die wir keinen Einfluss haben.
     </p>
 
@@ -1949,9 +1768,7 @@ button{
 
 </div>
 
-
 <!-- WIDERRUF -->
-
 <div
   class="legal"
   id="legal-widerruf"
@@ -1977,13 +1794,11 @@ button{
 
   </div>
 
-
   <div class="legal-wrap">
 
     <h2 id="t-widerruf">
       Widerrufsbelehrung
     </h2>
-
 
     <h3>
       Widerrufsrecht
@@ -1996,23 +1811,18 @@ button{
       in Besitz genommen hast.
     </p>
 
-
     <p>
       Um dein Widerrufsrecht auszuüben, musst du uns mitteilen:<br>
-
       <strong>
         Julien Uschok, Richard-Wagner-Straße 44, 59063 Hamm<br>
         E-Mail: uschokaufjagd@gmail.com
       </strong>
-
     </p>
-
 
     <p>
       Zur Wahrung der Widerrufsfrist reicht es aus,
       dass du die Mitteilung vor Ablauf der Widerrufsfrist absendest.
     </p>
-
 
     <h3>
       Folgen des Widerrufs
@@ -2026,13 +1836,11 @@ button{
       das du bei der ursprünglichen Transaktion eingesetzt hast.
     </p>
 
-
     <p>
       Wir können die Rückzahlung verweigern, bis wir die Waren
       zurückerhalten haben. Du trägst die unmittelbaren Kosten
       der Rücksendung.
     </p>
-
 
     <h3>
       Ausschluss des Widerrufsrechts
@@ -2048,9 +1856,7 @@ button{
 
 </div>
 
-
 <!-- LIGHTBOX -->
-
 <div
   class="lb"
   id="lb"
@@ -2077,23 +1883,21 @@ button{
 
 </div>
 
-
 <script>
 
-function byId(id){
+function byId(id) {
   return document.getElementById(id);
 }
 
-function pad(n){
+function pad(n) {
   return n < 10 ? '0' + n : '' + n;
 }
 
-
-/* NAV */
+/* ---------- NAV ---------- */
 
 var nav = byId('nav');
 
-function onScroll(){
+function onScroll() {
 
   var y =
     window.pageYOffset ||
@@ -2109,18 +1913,17 @@ function onScroll(){
 window.addEventListener(
   'scroll',
   onScroll,
-  {passive:true}
+  { passive: true }
 );
 
 onScroll();
 
-
-/* HERO */
+/* ---------- HERO-BILD ---------- */
 
 var hero = byId('hero');
 var heroImg = byId('heroImg');
 
-function heroFallback(){
+function heroFallback() {
   hero.className = 'hero noimg';
 }
 
@@ -2129,28 +1932,27 @@ heroImg.addEventListener(
   heroFallback
 );
 
-if(
+if (
   heroImg.complete &&
   heroImg.naturalWidth === 0
-){
+) {
   heroFallback();
 }
 
+/* ---------- YOUTUBE THUMBNAILS ---------- */
 
-/* YOUTUBE THUMBNAILS */
+function thumbFallback(img) {
 
-function thumbFallback(img){
-
-  if(
+  if (
     img.getAttribute('data-fb') === '1'
-  ){
+  ) {
     return;
   }
 
   var fb =
     img.getAttribute('data-fallback');
 
-  if(fb){
+  if (fb) {
 
     img.setAttribute(
       'data-fb',
@@ -2163,33 +1965,33 @@ function thumbFallback(img){
 
 }
 
-function bindThumb(img){
+function bindThumb(img) {
 
   img.addEventListener(
     'error',
-    function(){
+    function () {
       thumbFallback(img);
     }
   );
 
   img.addEventListener(
     'load',
-    function(){
+    function () {
 
-      if(
+      if (
         img.naturalWidth < 200
-      ){
+      ) {
         thumbFallback(img);
       }
 
     }
   );
 
-  if(
+  if (
     img.complete &&
     img.naturalWidth > 0 &&
     img.naturalWidth < 200
-  ){
+  ) {
     thumbFallback(img);
   }
 
@@ -2200,26 +2002,23 @@ var thumbImgs =
     '.vc-thumb img'
   );
 
-for(
+for (
   var t = 0;
   t < thumbImgs.length;
   t++
-){
-  bindThumb(
-    thumbImgs[t]
-  );
+) {
+  bindThumb(thumbImgs[t]);
 }
 
+/* ---------- YOUTUBE ÖFFNEN ---------- */
 
-/* YOUTUBE */
-
-function openYouTube(id){
+function openYouTube(id) {
 
   var left = false;
 
-  function onHide(){
+  function onHide() {
 
-    if(document.hidden){
+    if (document.hidden) {
       left = true;
     }
 
@@ -2234,21 +2033,19 @@ function openYouTube(id){
     'youtube://youtu.be/' + id;
 
   setTimeout(
-    function(){
+    function () {
 
       document.removeEventListener(
         'visibilitychange',
         onHide
       );
 
-      if(
+      if (
         !left &&
         !document.hidden
-      ){
-
+      ) {
         window.location.href =
           'https://youtu.be/' + id;
-
       }
 
     },
@@ -2257,8 +2054,7 @@ function openYouTube(id){
 
 }
 
-
-/* VIDEO CAROUSEL */
+/* ---------- VIDEO CAROUSEL ---------- */
 
 var vcView =
   byId('vcView');
@@ -2289,30 +2085,27 @@ var n =
   slides.length;
 
 var cur = 0;
-
 var dragging = false;
 var moved = false;
 var dragEnd = 0;
-
 var startX = 0;
 var baseX = 0;
 var pid = null;
 
+function goTo(i, anim) {
 
-function goTo(i,anim){
-
-  if(i < 0){
+  if (i < 0) {
     i = 0;
   }
 
-  if(i > n - 1){
+  if (i > n - 1) {
     i = n - 1;
   }
 
   cur = i;
 
   vcTrack.style.transition =
-    anim === false
+    (anim === false)
       ? 'none'
       : '';
 
@@ -2321,31 +2114,35 @@ function goTo(i,anim){
     (-slides[i].offsetLeft) +
     'px,0,0)';
 
-
-  for(
+  for (
     var k = 0;
     k < n;
     k++
-  ){
+  ) {
 
     slides[k].className =
-      k === i
+      (k === i)
         ? 'vc-slide on'
         : 'vc-slide';
 
     dots[k].className =
-      k === i
+      (k === i)
         ? 'vc-dot on'
         : 'vc-dot';
 
-  }
+    dots[k].setAttribute(
+      'aria-current',
+      k === i
+        ? 'true'
+        : 'false'
+    );
 
+  }
 
   vcCount.textContent =
     pad(i + 1) +
     ' / ' +
     pad(n);
-
 
   vcPrev.disabled =
     i === 0;
@@ -2355,26 +2152,21 @@ function goTo(i,anim){
 
 }
 
-
 vcView.addEventListener(
   'pointerdown',
-  function(e){
+  function (e) {
 
-    if(
+    if (
       e.pointerType === 'mouse' &&
       e.button !== 0
-    ){
+    ) {
       return;
     }
 
     dragging = true;
     moved = false;
-
-    pid =
-      e.pointerId;
-
-    startX =
-      e.clientX;
+    pid = e.pointerId;
+    startX = e.clientX;
 
     baseX =
       -slides[cur].offsetLeft;
@@ -2385,25 +2177,21 @@ vcView.addEventListener(
   }
 );
 
-
 window.addEventListener(
   'pointermove',
-  function(e){
+  function (e) {
 
-    if(
+    if (
       !dragging ||
       e.pointerId !== pid
-    ){
+    ) {
       return;
     }
 
     var dx =
-      e.clientX -
-      startX;
+      e.clientX - startX;
 
-    if(
-      Math.abs(dx) > 8
-    ){
+    if (Math.abs(dx) > 8) {
 
       moved = true;
 
@@ -2414,14 +2202,11 @@ window.addEventListener(
 
     var off = dx;
 
-    if(
+    if (
       (cur === 0 && dx > 0) ||
       (cur === n - 1 && dx < 0)
-    ){
-
-      off =
-        dx * 0.3;
-
+    ) {
+      off = dx * 0.3;
     }
 
     vcTrack.style.transform =
@@ -2432,15 +2217,14 @@ window.addEventListener(
   }
 );
 
-
 window.addEventListener(
   'pointerup',
-  function(e){
+  function (e) {
 
-    if(
+    if (
       !dragging ||
       e.pointerId !== pid
-    ){
+    ) {
       return;
     }
 
@@ -2450,24 +2234,20 @@ window.addEventListener(
       'vc-view';
 
     var dx =
-      e.clientX -
-      startX;
+      e.clientX - startX;
 
-    if(moved){
-      dragEnd =
-        Date.now();
+    if (moved) {
+      dragEnd = Date.now();
     }
 
-    if(
-      Math.abs(dx) > 50
-    ){
+    if (Math.abs(dx) > 50) {
 
       goTo(
         cur +
         (dx < 0 ? 1 : -1)
       );
 
-    }else{
+    } else {
 
       goTo(cur);
 
@@ -2476,15 +2256,14 @@ window.addEventListener(
   }
 );
 
-
 window.addEventListener(
   'pointercancel',
-  function(e){
+  function (e) {
 
-    if(
+    if (
       !dragging ||
       e.pointerId !== pid
-    ){
+    ) {
       return;
     }
 
@@ -2498,33 +2277,31 @@ window.addEventListener(
   }
 );
 
-
 vcView.addEventListener(
   'dragstart',
-  function(e){
+  function (e) {
     e.preventDefault();
   }
 );
 
-
-function bindSlide(i){
+function bindSlide(i) {
 
   slides[i].addEventListener(
     'click',
-    function(e){
+    function (e) {
 
       e.preventDefault();
 
-      if(
+      if (
         moved &&
         (Date.now() - dragEnd) < 400
-      ){
+      ) {
         return;
       }
 
       moved = false;
 
-      if(i !== cur){
+      if (i !== cur) {
 
         goTo(i);
 
@@ -2543,97 +2320,184 @@ function bindSlide(i){
 
 }
 
-for(
+for (
   var s = 0;
   s < n;
   s++
-){
+) {
   bindSlide(s);
 }
 
-
-function bindDot(i){
+function bindDot(i) {
 
   dots[i].addEventListener(
     'click',
-    function(){
+    function () {
       goTo(i);
     }
   );
 
 }
 
-for(
+for (
   var d = 0;
   d < n;
   d++
-){
+) {
   bindDot(d);
 }
 
-
 vcPrev.addEventListener(
   'click',
-  function(){
+  function () {
     goTo(cur - 1);
   }
 );
 
 vcNext.addEventListener(
   'click',
-  function(){
+  function () {
     goTo(cur + 1);
   }
 );
 
-
 vcView.addEventListener(
   'keydown',
-  function(e){
+  function (e) {
 
-    if(
+    if (
       e.key === 'ArrowLeft'
-    ){
+    ) {
       goTo(cur - 1);
     }
 
-    if(
+    if (
       e.key === 'ArrowRight'
-    ){
+    ) {
       goTo(cur + 1);
     }
 
   }
 );
 
+vcView.addEventListener(
+  'focusin',
+  function (e) {
 
-goTo(
-  0,
-  false
+    vcView.scrollLeft = 0;
+
+    for (
+      var k = 0;
+      k < n;
+      k++
+    ) {
+
+      if (
+        slides[k].contains(e.target) &&
+        k !== cur
+      ) {
+        goTo(k);
+      }
+
+    }
+
+  }
 );
 
+goTo(0, false);
 
 window.addEventListener(
   'resize',
-  function(){
-    goTo(cur,false);
+  function () {
+    goTo(cur, false);
   }
 );
 
 window.addEventListener(
   'load',
-  function(){
-    goTo(cur,false);
+  function () {
+    goTo(cur, false);
   }
 );
 
+/* ---------- LIGHTBOX ---------- */
 
-/* LEGAL OVERLAYS */
+var lb =
+  byId('lb');
+
+var lbImg =
+  byId('lbImg');
+
+var lbFocus = null;
+
+function openLb(src, alt) {
+
+  lbFocus =
+    document.activeElement;
+
+  lbImg.src = src;
+  lbImg.alt = alt || '';
+
+  lb.className =
+    'lb open';
+
+  lb.setAttribute(
+    'aria-hidden',
+    'false'
+  );
+
+  document.body.style.overflow =
+    'hidden';
+
+  byId('lbClose').focus();
+
+}
+
+function closeLb() {
+
+  lb.className =
+    'lb';
+
+  lb.setAttribute(
+    'aria-hidden',
+    'true'
+  );
+
+  document.body.style.overflow =
+    '';
+
+  if (
+    lbFocus &&
+    lbFocus.focus
+  ) {
+    lbFocus.focus();
+  }
+
+}
+
+lb.addEventListener(
+  'click',
+  closeLb
+);
+
+var waxBtn = byId('waxBtn');
+if (waxBtn) {
+  waxBtn.addEventListener(
+    'click',
+    function () {
+      var im = byId('waxImg');
+      if (im) {
+        openLb(im.src, im.alt);
+      }
+    }
+  );
+}
+
+/* ---------- LEGAL OVERLAYS ---------- */
 
 var legalFocus = null;
 
-
-function openLegal(id){
+function openLegal(id) {
 
   var el =
     byId('legal-' + id);
@@ -2659,14 +2523,13 @@ function openLegal(id){
       '.legal-close'
     );
 
-  if(c){
+  if (c) {
     c.focus();
   }
 
 }
 
-
-function closeLegal(id){
+function closeLegal(id) {
 
   var el =
     byId('legal-' + id);
@@ -2682,15 +2545,48 @@ function closeLegal(id){
   document.body.style.overflow =
     '';
 
-  if(
+  if (
     legalFocus &&
     legalFocus.focus
-  ){
+  ) {
     legalFocus.focus();
   }
 
 }
 
+function bindOpen(btn) {
+
+  btn.addEventListener(
+    'click',
+    function () {
+
+      openLegal(
+        btn.getAttribute(
+          'data-legal'
+        )
+      );
+
+    }
+  );
+
+}
+
+function bindClose(btn) {
+
+  btn.addEventListener(
+    'click',
+    function () {
+
+      closeLegal(
+        btn.getAttribute(
+          'data-close'
+        )
+      );
+
+    }
+  );
+
+}
 
 var openBtns =
   document.querySelectorAll(
@@ -2702,58 +2598,36 @@ var closeBtns =
     '[data-close]'
   );
 
-
-for(
+for (
   var o = 0;
   o < openBtns.length;
   o++
-){
-
-  openBtns[o].addEventListener(
-    'click',
-    function(){
-
-      openLegal(
-        this.getAttribute(
-          'data-legal'
-        )
-      );
-
-    }
-  );
-
+) {
+  bindOpen(openBtns[o]);
 }
 
-
-for(
+for (
   var c = 0;
   c < closeBtns.length;
   c++
-){
-
-  closeBtns[c].addEventListener(
-    'click',
-    function(){
-
-      closeLegal(
-        this.getAttribute(
-          'data-close'
-        )
-      );
-
-    }
-  );
-
+) {
+  bindClose(closeBtns[c]);
 }
-
 
 document.addEventListener(
   'keydown',
-  function(e){
+  function (e) {
 
-    if(
+    if (
       e.key !== 'Escape'
-    ){
+    ) {
+      return;
+    }
+
+    if (
+      lb.className.indexOf('open') > -1
+    ) {
+      closeLb();
       return;
     }
 
@@ -2763,19 +2637,19 @@ document.addEventListener(
       'widerruf'
     ];
 
-    for(
+    for (
       var k = 0;
       k < ids.length;
       k++
-    ){
+    ) {
 
-      if(
+      if (
         byId(
           'legal-' + ids[k]
         ).className.indexOf(
           'open'
         ) > -1
-      ){
+      ) {
 
         closeLegal(
           ids[k]
@@ -2790,33 +2664,30 @@ document.addEventListener(
   }
 );
 
-
-/* SCROLL REVEAL */
+/* ---------- SCROLL REVEAL ---------- */
 
 var rvEls =
   document.querySelectorAll(
     '.rv'
   );
 
-
-if(
-  'IntersectionObserver'
-  in window
-){
+if (
+  'IntersectionObserver' in window
+) {
 
   var io =
     new IntersectionObserver(
-      function(entries){
+      function (entries) {
 
-        for(
+        for (
           var k = 0;
           k < entries.length;
           k++
-        ){
+        ) {
 
-          if(
+          if (
             entries[k].isIntersecting
-          ){
+          ) {
 
             entries[k].target.className +=
               ' in';
@@ -2831,34 +2702,29 @@ if(
 
       },
       {
-        threshold:.12
+        threshold:0.12
       }
     );
 
-
-  for(
+  for (
     var r = 0;
     r < rvEls.length;
     r++
-  ){
-
+  ) {
     io.observe(
       rvEls[r]
     );
-
   }
 
-}else{
+} else {
 
-  for(
+  for (
     var q = 0;
     q < rvEls.length;
     q++
-  ){
-
+  ) {
     rvEls[q].className +=
       ' in';
-
   }
 
 }

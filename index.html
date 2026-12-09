@@ -32,6 +32,7 @@ html{
   --line:rgba(232,226,217,.12);
   --red:#e8132a;
   --yel:#f5c11a;
+  --win:#ff6a13;
   --glass:rgba(8,8,8,.72);
   --head:'Barlow Condensed',sans-serif;
   --mono:'DM Mono',monospace;
@@ -505,40 +506,140 @@ button{
   }
 }
 
-/* SHOP */
-.lead{
-  color:var(--mute);
-  margin:-20px 0 clamp(28px,4vw,48px);
-  max-width:48ch
+/* SHOP — WINTER EDITION */
+.we-head-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px 24px;
+  margin:-20px 0 clamp(28px,4vw,48px)
 }
 
-.shop{
+.we-lead{
+  color:var(--mute);
+  max-width:52ch
+}
+
+.we-edition-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--win);
+  border:1px solid rgba(255,106,19,.35);
+  padding:6px 12px
+}
+
+.we-grid{
   display:grid;
-  gap:56px
+  gap:40px
 }
 
 @media(min-width:900px){
-  .shop{
+  .we-grid{
     grid-template-columns:1fr 1fr;
-    gap:64px;
+    gap:48px;
     align-items:start
   }
 }
 
-.prod-media{
-  position:relative
+.we-card{
+  border:1px solid var(--line);
+  background:#0c0c0c;
+  display:flex;
+  flex-direction:column
 }
 
-.prod-main{
-  display:block;
+.we-card--featured{
+  border-color:rgba(255,106,19,.4)
+}
+
+.we-card--wide{
+  margin-top:40px
+}
+
+@media(min-width:900px){
+  .we-card--wide{
+    margin-top:48px
+  }
+}
+
+.we-media{
   position:relative;
   width:100%;
   aspect-ratio:1/1;
-  background:#111;
+  background:#121212;
+  border-bottom:1px solid var(--line);
   overflow:hidden
 }
 
-.tag{
+.we-media--coaster{
+  aspect-ratio:16/10
+}
+
+@media(max-width:599px){
+  .we-media--coaster{
+    aspect-ratio:4/3
+  }
+}
+
+.we-zoom-btn{
+  display:block;
+  width:100%;
+  height:100%;
+  padding:clamp(16px,3vw,28px);
+  cursor:zoom-in;
+  position:relative
+}
+
+.we-zoom-btn img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transition:transform .6s var(--ease)
+}
+
+.we-zoom-btn:hover img{
+  transform:scale(1.02)
+}
+
+.we-fallback{
+  display:none;
+  width:100%;
+  height:100%;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:24px;
+  font-family:var(--head);
+  font-weight:900;
+  font-size:clamp(32px,6vw,56px);
+  line-height:.88;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:var(--ink)
+}
+
+.we-fallback span{
+  color:var(--win);
+  font-size:.5em;
+  letter-spacing:.18em;
+  margin-top:10px
+}
+
+.we-media.noimg .we-zoom-btn{
+  display:none
+}
+
+.we-media.noimg .we-fallback{
+  display:flex
+}
+
+.we-tag{
   position:absolute;
   z-index:2;
   top:12px;
@@ -549,115 +650,536 @@ button{
   text-transform:uppercase;
   background:var(--glass);
   border:1px solid var(--line);
+  color:var(--ink);
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
   pointer-events:none
 }
 
-.tag.r{
+.we-tag--win{
+  border-color:rgba(255,106,19,.5);
+  color:var(--win)
+}
+
+.we-tag--r{
   left:auto;
   right:12px;
   color:var(--mute)
 }
 
-.prod-body{
-  padding-top:22px
+.we-body{
+  padding:clamp(20px,3vw,32px);
+  display:flex;
+  flex-direction:column;
+  flex:1
 }
 
-.prod-kick{
+.we-kick{
   display:block;
   font-size:11px;
   letter-spacing:.2em;
   text-transform:uppercase;
-  color:var(--yel)
+  color:var(--win);
+  margin-bottom:8px
 }
 
-.prod h3{
+.we-title{
   font-family:var(--head);
   font-weight:900;
   text-transform:uppercase;
-  font-size:clamp(36px,5vw,58px);
+  font-size:clamp(34px,4.5vw,52px);
   line-height:.95;
-  margin:10px 0 14px
+  margin-bottom:14px
 }
 
-.prod-desc{
+.we-desc{
   color:var(--mute);
-  max-width:46ch;
+  max-width:56ch;
   margin-bottom:20px
 }
 
+.we-desc a{
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid var(--win);
+  padding-bottom:1px;
+  transition:color .2s
+}
+
+.we-desc a:hover{
+  color:var(--win)
+}
+
+.we-spec{
+  border-top:1px solid var(--line);
+  margin-bottom:24px
+}
+
+.we-spec div{
+  display:flex;
+  gap:16px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px
+}
+
+.we-spec dt{
+  flex:0 0 110px;
+  color:var(--mute);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-size:10px;
+  padding-top:2px
+}
+
+.we-spec dd{
+  flex:1
+}
+
+/* BUNDLE SWITCHER (KERZE / KERZE + UNTERSETZER) */
+.we-bundle{
+  margin-bottom:24px;
+  border:1px solid var(--line);
+  background:#080808;
+  padding:16px
+}
+
+.we-bundle-label{
+  display:block;
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--mute);
+  margin-bottom:12px
+}
+
+.we-opts{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px
+}
+
+@media(min-width:520px){
+  .we-opts{
+    grid-template-columns:1fr 1fr
+  }
+}
+
+.we-opt{
+  text-align:left;
+  padding:14px;
+  border:1px solid var(--line);
+  background:#0d0d0d;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:6px;
+  transition:border-color .2s,background .2s
+}
+
+.we-opt:hover{
+  border-color:rgba(232,226,217,.45)
+}
+
+.we-opt.active{
+  border-color:var(--win);
+  background:rgba(255,106,19,.08)
+}
+
+.we-opt-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px
+}
+
+.we-opt-name{
+  font-family:var(--head);
+  font-weight:700;
+  font-size:20px;
+  line-height:1.05;
+  text-transform:uppercase;
+  letter-spacing:.02em
+}
+
+.we-opt-price{
+  font-family:var(--head);
+  font-weight:900;
+  font-size:24px;
+  line-height:1;
+  color:var(--win)
+}
+
+.we-opt-sub{
+  font-size:11px;
+  color:var(--mute);
+  line-height:1.4
+}
+
+.we-bundle-hint{
+  margin-top:10px;
+  font-size:11px;
+  color:var(--mute)
+}
+
+.we-bundle-hint a{
+  color:var(--win);
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,106,19,.4)
+}
+
+/* BUY ROW */
+.we-buy{
+  margin-top:auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px
+}
+
+.we-price-box{
+  display:flex;
+  flex-direction:column
+}
+
+.we-price{
+  font-family:var(--head);
+  font-weight:900;
+  font-size:46px;
+  line-height:1
+}
+
+.we-ship{
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mute);
+  margin-top:4px
+}
+
+.we-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:52px;
+  padding:16px 26px;
+  background:var(--win);
+  color:var(--bg);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:background .2s,color .2s
+}
+
+.we-btn:hover{
+  background:var(--ink);
+  color:var(--bg)
+}
+
+.we-btn--outline{
+  background:transparent;
+  color:var(--ink);
+  border:1px solid var(--line)
+}
+
+.we-btn--outline:hover{
+  background:var(--ink);
+  color:var(--bg);
+  border-color:var(--ink)
+}
+
+@media(max-width:480px){
+  .we-btn{
+    width:100%
+  }
+}
+
+.we-status{
+  display:none;
+  width:100%;
+  margin-top:12px;
+  padding:10px 12px;
+  border:1px solid rgba(255,106,19,.45);
+  background:rgba(255,106,19,.08);
+  color:var(--ink);
+  font-size:11px;
+  letter-spacing:.08em
+}
+
+.we-status.show{
+  display:block
+}
+
+/* COASTER SECTION (5 VARIANTEN) */
+.we-coaster-box{
+  margin-top:48px;
+  border:1px solid var(--line);
+  background:#0b0b0b;
+  padding:clamp(20px,3.5vw,40px)
+}
+
+.we-coaster-top{
+  display:grid;
+  gap:28px;
+  margin-bottom:32px
+}
+
+@media(min-width:900px){
+  .we-coaster-top{
+    grid-template-columns:1.1fr 1fr;
+    gap:44px;
+    align-items:center
+  }
+}
+
+.we-coaster-meta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px
+}
+
+.we-chip{
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding:6px 10px;
+  border:1px solid var(--line);
+  color:var(--mute)
+}
+
+.we-chip--win{
+  border-color:rgba(255,106,19,.45);
+  color:var(--win)
+}
+
+.we-variants{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px
+}
+
+@media(min-width:560px){
+  .we-variants{
+    grid-template-columns:repeat(2,1fr)
+  }
+}
+
+@media(min-width:1024px){
+  .we-variants{
+    grid-template-columns:repeat(5,1fr)
+  }
+}
+
+.we-var{
+  border:1px solid var(--line);
+  background:#080808;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px
+}
+
+.we-var--one{
+  border-color:rgba(255,106,19,.55);
+  background:#0f0c0a
+}
+
+.we-var-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px
+}
+
+.we-swatch{
+  width:28px;
+  height:28px;
+  border:1px solid rgba(232,226,217,.25);
+  flex-shrink:0
+}
+
+/* Tatsächliche Farbgebung der 5 Untersetzer-Varianten */
+.we-swatch--purple{
+  background:repeating-linear-gradient(
+    -35deg,
+    #5b2c83 0px,
+    #5b2c83 5px,
+    #cbb598 5px,
+    #cbb598 8px,
+    #3d1c59 8px,
+    #3d1c59 12px
+  )
+}
+
+.we-swatch--blackout{
+  background:repeating-linear-gradient(
+    -35deg,
+    #141414 0px,
+    #141414 6px,
+    #2a2a2a 6px,
+    #2a2a2a 8px,
+    #0b0b0b 8px,
+    #0b0b0b 13px
+  )
+}
+
+.we-swatch--blue{
+  background:repeating-linear-gradient(
+    -35deg,
+    #1e6bb8 0px,
+    #1e6bb8 5px,
+    #cbb598 5px,
+    #cbb598 8px,
+    #134880 8px,
+    #134880 12px
+  )
+}
+
+.we-swatch--green{
+  background:repeating-linear-gradient(
+    -35deg,
+    #237a47 0px,
+    #237a47 5px,
+    #cbb598 5px,
+    #cbb598 8px,
+    #175230 8px,
+    #175230 12px
+  )
+}
+
+.we-swatch--special{
+  background:linear-gradient(
+    90deg,
+    #2d7a47 0%,
+    #2d7a47 26%,
+    #161616 26%,
+    #161616 74%,
+    #2d7a47 74%,
+    #2d7a47 100%
+  )
+}
+
+.we-rarity{
+  font-size:9.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:4px 7px;
+  border:1px solid var(--line);
+  color:var(--mute)
+}
+
+.we-var--one .we-rarity{
+  border-color:var(--win);
+  color:var(--win)
+}
+
+.we-var-name{
+  font-family:var(--head);
+  font-weight:900;
+  font-size:24px;
+  line-height:1;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  margin-bottom:4px
+}
+
+.we-var-color{
+  font-size:11px;
+  color:var(--mute)
+}
+
+.we-var-qty{
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase
+}
+
+.we-var--one .we-var-qty strong{
+  color:var(--win)
+}
+
+.we-random-note{
+  margin-top:20px;
+  padding:14px 16px;
+  border-left:2px solid var(--win);
+  background:#080808;
+  font-size:12.5px;
+  color:var(--ink);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px
+}
+
+.we-random-note p{
+  max-width:66ch;
+  color:var(--mute)
+}
+
+.we-random-note strong{
+  color:var(--ink);
+  font-weight:500
+}
+
+/* STICKER WIDE CARD */
+.we-sticker-layout{
+  display:grid;
+  gap:0
+}
+
+@media(min-width:900px){
+  .we-sticker-layout{
+    grid-template-columns:340px 1fr
+  }
+}
+
+.we-media--sticker{
+  aspect-ratio:1/1;
+  border-bottom:1px solid var(--line)
+}
+
+@media(min-width:900px){
+  .we-media--sticker{
+    border-bottom:0;
+    border-right:1px solid var(--line)
+  }
+}
+
+/* SHOP FOOTER NOTES */
+.we-footer-notes{
+  margin-top:32px;
+  border-top:1px solid var(--line);
+  padding-top:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px
+}
+
+.we-bonus-note{
+  font-size:13px;
+  color:var(--ink);
+  letter-spacing:.04em;
+  border-left:2px solid var(--win);
+  padding-left:12px
+}
+
 .pay-note{
-  margin-top:40px;
   font-size:11px;
   letter-spacing:.12em;
   color:var(--mute);
   text-transform:uppercase
-}
-
-/* WINTER EDITION */
-.coming-soon{
-  width:100%;
-  height:100%;
-  min-height:360px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  font-family:var(--head);
-  font-weight:900;
-  font-size:clamp(42px,9vw,100px);
-  line-height:.82;
-  letter-spacing:.02em;
-  text-transform:uppercase;
-  background:
-    linear-gradient(
-      135deg,
-      #111 0%,
-      #181818 50%,
-      #0d0d0d 100%
-    );
-  color:var(--ink);
-  position:relative;
-  overflow:hidden
-}
-
-.coming-soon::before{
-  content:'';
-  position:absolute;
-  inset:20px;
-  border:1px solid rgba(232,226,217,.12);
-  pointer-events:none
-}
-
-.coming-soon::after{
-  content:'';
-  position:absolute;
-  width:180px;
-  height:180px;
-  border-radius:50%;
-  background:rgba(232,226,217,.035);
-  filter:blur(40px);
-  top:-70px;
-  right:-50px
-}
-
-.coming-soon span{
-  color:var(--red);
-  font-size:.48em;
-  letter-spacing:.16em;
-  margin-top:12px
-}
-
-.coming-soon small{
-  display:block;
-  font-family:var(--mono);
-  font-size:11px;
-  font-weight:400;
-  letter-spacing:.25em;
-  color:var(--mute);
-  margin-top:28px
 }
 
 /* SOCIALS */
@@ -921,7 +1443,7 @@ button{
   <img
     class="hero-img"
     id="heroImg"
-    src="banner.jpg .HEIC"
+    src="banner.jpg .heic"
     alt="Julien von FOULNET"
     fetchpriority="high"
     decoding="async"
@@ -1306,119 +1828,194 @@ button{
       <i></i>
     </h2>
 
-    <p class="lead rv">
-      Von Hand gemacht in Hamm. Begrenzte Auflage.
-    </p>
+    <div class="we-head-row rv">
+      <p class="we-lead">
+        Von Hand gemacht in Hamm. Begrenzte Auflage.
+      </p>
+      <span class="we-edition-tag">Winter Edition · Drop</span>
+    </div>
 
-    <div class="shop">
+    <!-- HAUPTPRODUKTE: KERZE & SKATEWAX -->
+    <div class="we-grid">
 
-      <!-- SKATEWAX WINTER EDITION -->
-      <article class="prod rv">
+      <!-- A) SKATEKERZE WINTER EDITION -->
+      <article class="we-card we-card--featured rv" id="prod-candle">
 
-        <div class="prod-media">
+        <div class="we-media" id="mediaCandle">
+          <span class="we-tag we-tag--win">Winter Edition</span>
+          <span class="we-tag we-tag--r">N° 01</span>
 
-          <span class="tag">
-            COMING SOON
-          </span>
-
-          <span class="tag r">
-            N° 01
-          </span>
-
-          <div
-            class="prod-main"
-            aria-label="FOULNET Skatewax Winter Edition – Coming soon"
+          <button
+            class="we-zoom-btn"
+            type="button"
+            data-zoom="imgCandle"
+            aria-label="FOULNET Skatekerze Winter Edition Bild vergrößern"
           >
+            <img
+              id="imgCandle"
+              src="winter-kerze-produkt.png.WEBP"
+              alt="FOULNET Skatekerze Winter Edition – Orange-Zimt"
+              loading="lazy"
+            >
+          </button>
 
-            <div class="coming-soon">
-
-              FOULNET<br>
-              SKATEWAX<br>
-
-              <span>
-                WINTER EDITION
-              </span>
-
-              <small>
-                COMING SOON…
-              </small>
-
-            </div>
-
+          <div class="we-fallback" aria-hidden="true">
+            FOULNET<br>KERZE
+            <span>WINTER EDITION</span>
           </div>
-
         </div>
 
-        <div class="prod-body">
+        <div class="we-body">
 
-          <span class="prod-kick">
-            Winter Edition
-          </span>
+          <span class="we-kick">Winter Edition · Handgegossen</span>
 
-          <h3>
-            FOULNET Skatewax Winter Edition
-          </h3>
+          <h3 class="we-title">Skatekerze Winter Edition</h3>
 
-          <p class="prod-desc">
-            Eine neue FOULNET Skatewax-Edition ist unterwegs.
-            Coming soon…
+          <p class="we-desc">
+            Handgegossene Kerze im Braunglas mit Holzdocht. Wahlweise einzeln oder direkt als Set mit einem handgefertigten Skateboard-Untersetzer.
           </p>
+
+          <dl class="we-spec">
+            <div>
+              <dt>Duft</dt>
+              <dd id="specCandleScent">Orange-Zimt</dd>
+            </div>
+            <div>
+              <dt>Farbe</dt>
+              <dd id="specCandleColor">Orange</dd>
+            </div>
+          </dl>
+
+          <!-- AUSWAHL: NUR KERZE (9 €) ODER KERZE + UNTERSETZER (15 €) -->
+          <div class="we-bundle" role="group" aria-label="Ausführung wählen">
+            <span class="we-bundle-label">Ausführung wählen</span>
+
+            <div class="we-opts">
+              <button
+                class="we-opt active"
+                type="button"
+                id="optCandleOnly"
+                data-bundle="candle"
+                aria-pressed="true"
+              >
+                <span class="we-opt-top">
+                  <span class="we-opt-name">Nur Kerze</span>
+                  <span class="we-opt-price" id="optPriceCandle">9 €</span>
+                </span>
+                <span class="we-opt-sub">Skatekerze Winter Edition (Orange-Zimt)</span>
+              </button>
+
+              <button
+                class="we-opt"
+                type="button"
+                id="optCandleCoaster"
+                data-bundle="combo"
+                aria-pressed="false"
+              >
+                <span class="we-opt-top">
+                  <span class="we-opt-name">Kerze + Untersetzer</span>
+                  <span class="we-opt-price" id="optPriceCombo">15 €</span>
+                </span>
+                <span class="we-opt-sub">Inkl. 1 zufällig gewähltem Skateboard-Untersetzer</span>
+              </button>
+            </div>
+
+            <p class="we-bundle-hint">
+              Alle fünf Untersetzer-Ausführungen sind <a href="#skatecoaster">direkt darunter</a> zu sehen.
+            </p>
+          </div>
+
+          <div class="we-buy">
+            <div class="we-price-box">
+              <span class="we-price" id="candleActivePrice">9 €</span>
+              <span class="we-ship" id="candleShipNote">+ 5 € Versand</span>
+            </div>
+
+            <a
+              class="we-btn"
+              id="buyCandleBtn"
+              href="https://buy.stripe.com/14A6oH4mo0Jw9k64S3bo40a"
+              target="_blank"
+              rel="noopener"
+            >
+              <span id="buyCandleText">Kerze kaufen</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <p class="we-status" id="statusCandle" role="status" aria-live="polite"></p>
 
         </div>
 
       </article>
 
-      <!-- KERZE WINTER EDITION -->
-      <article class="prod rv">
+      <!-- D) SKATEWAX WINTER EDITION -->
+      <article class="we-card rv" id="prod-wax">
 
-        <div class="prod-media">
+        <div class="we-media" id="mediaWax">
+          <span class="we-tag we-tag--win">Winter Edition</span>
+          <span class="we-tag we-tag--r">N° 02</span>
 
-          <span class="tag">
-            COMING SOON
-          </span>
-
-          <span class="tag r">
-            N° 02
-          </span>
-
-          <div
-            class="prod-main"
-            aria-label="FOULNET Kerze Winter Edition – Coming soon"
+          <button
+            class="we-zoom-btn"
+            type="button"
+            data-zoom="imgWax"
+            aria-label="FOULNET Skatewax Winter Edition Bild vergrößern"
           >
+            <img
+              id="imgWax"
+              src="winter-skatewax-produkt.png.WEBP"
+              alt="FOULNET Skatewax Winter Edition – Orange-Zimt"
+              loading="lazy"
+            >
+          </button>
 
-            <div class="coming-soon">
-
-              FOULNET<br>
-              KERZE<br>
-
-              <span>
-                WINTER EDITION
-              </span>
-
-              <small>
-                COMING SOON…
-              </small>
-
-            </div>
-
+          <div class="we-fallback" aria-hidden="true">
+            FOULNET<br>SKATEWAX
+            <span>WINTER EDITION</span>
           </div>
-
         </div>
 
-        <div class="prod-body">
+        <div class="we-body">
 
-          <span class="prod-kick">
-            Winter Edition
-          </span>
+          <span class="we-kick">FOULNET Original · Winter Edition</span>
 
-          <h3>
-            FOULNET Kerze Winter Edition
-          </h3>
+          <h3 class="we-title">Skatewax Winter Edition</h3>
 
-          <p class="prod-desc">
-            Eine neue FOULNET Kerzen-Edition ist unterwegs.
-            Coming soon…
+          <p class="we-desc">
+            Handgegossenes Skatewax in der Winter Edition für Ledges, Curbs und Rails.
           </p>
+
+          <dl class="we-spec">
+            <div>
+              <dt>Duft</dt>
+              <dd id="specWaxScent">Orange-Zimt</dd>
+            </div>
+            <div>
+              <dt>Inhalt</dt>
+              <dd>Paraffinwachs, Bienenwachs</dd>
+            </div>
+          </dl>
+
+          <div class="we-buy">
+            <div class="we-price-box">
+              <span class="we-price" id="waxActivePrice">8 €</span>
+              <span class="we-ship" id="waxShipNote">+ 5 € Versand</span>
+            </div>
+
+            <a
+              class="we-btn"
+              id="buyWaxBtn"
+              href="https://buy.stripe.com/6oU4gz8CEfEq53QesDbo409"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>Kaufen</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <p class="we-status" id="statusWax" role="status" aria-live="polite"></p>
 
         </div>
 
@@ -1426,9 +2023,130 @@ button{
 
     </div>
 
-    <p class="pay-note rv">
-      Zahlung über Stripe, Versand wird im Bestellvorgang berechnet.
-    </p>
+    <!-- B) SKATEBOARD-UNTERSETZER (ERGÄNZUNG ZUR KERZE) -->
+    <section class="we-coaster-box rv" id="skatecoaster" aria-labelledby="h-coaster">
+
+      <div class="we-coaster-top">
+
+        <div class="we-media we-media--coaster" id="mediaCoaster">
+          <span class="we-tag we-tag--win">9 Stück Gesamt</span>
+          <span class="we-tag we-tag--r">Recycled Decks</span>
+
+          <button
+            class="we-zoom-btn"
+            type="button"
+            data-zoom="imgCoaster"
+            aria-label="Übersicht aller fünf FOULNET Skateboard-Untersetzer vergrößern"
+          >
+            <img
+              id="imgCoaster"
+              src="winter-skatecoaster-produkt.png.WEBP"
+              alt="Übersicht aller fünf handgefertigten FOULNET Skateboard-Untersetzer aus recycelten Decks"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="we-fallback" aria-hidden="true">
+            FOULNET<br>UNTERSETZER
+            <span>9 UNIKATE</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="we-kick">Ergänzung zur Kerze · Upcycled Skateboards</span>
+          <h3 class="we-title" id="h-coaster">Skateboard-Untersetzer</h3>
+
+          <p class="we-desc">
+            Handgefertigt von Henri (<a href="https://www.instagram.com/hamwerk_recycling" target="_blank" rel="noopener">Hamwerk Recycling</a>) aus Skateboards, die Julien selbst gefahren ist. Jeder Untersetzer trägt seine persönliche Unterschrift. Ein Stück FOULNET- und Skate-Historie für dein Zuhause.
+          </p>
+
+          <div class="we-coaster-meta-row">
+            <span class="we-chip we-chip--win" id="coasterTotalChip">Insgesamt 9 Stück</span>
+            <span class="we-chip">Handsigniert von Julien</span>
+            <span class="we-chip">Nur im Set mit Kerze (15 €)</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- DIE FÜNF AUSFÜHRUNGEN (DYNAMISCH AUS CONFIG BEFÜLLT) -->
+      <div class="we-variants" id="coasterVariants" aria-label="Die fünf Untersetzer-Ausführungen"></div>
+
+      <div class="we-random-note">
+        <p>
+          <strong>Welche Ausführung du bekommst, entscheidet der Zufall.</strong> Julien wählt deinen Untersetzer persönlich beim Verpacken deiner Bestellung aus.
+        </p>
+        <button
+          class="we-btn we-btn--outline"
+          type="button"
+          id="selectComboFromCoaster"
+        >
+          <span>Kerze + Untersetzer wählen (15 €)</span>
+          <span aria-hidden="true">↑</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- E) FOULNET-STICKER -->
+    <article class="we-card we-card--wide rv" id="prod-sticker">
+      <div class="we-sticker-layout">
+
+        <div class="we-media we-media--sticker" id="mediaSticker">
+          <span class="we-tag">Zugabe</span>
+          <span class="we-tag we-tag--r">5 Stück</span>
+
+          <button
+            class="we-zoom-btn"
+            type="button"
+            data-zoom="imgSticker"
+            aria-label="FOULNET Sticker Bild vergrößern"
+          >
+            <img
+              id="imgSticker"
+              src="foulnet-sticker-produkt.png.WEBP"
+              alt="FOULNET Sticker mit Diamantenlogo"
+              loading="lazy"
+            >
+          </button>
+
+          <div class="we-fallback" aria-hidden="true">
+            FOULNET<br>STICKER
+            <span>5ER PACK</span>
+          </div>
+        </div>
+
+        <div class="we-body">
+          <span class="we-kick">FOULNET Original · Gratis zu jeder Bestellung</span>
+          <h3 class="we-title">FOULNET-Sticker</h3>
+          <p class="we-desc">
+            FOULNET-Sticker mit dem Diamantenlogo. Nicht einzeln im Verkauf — zu jeder Bestellung im Shop legen wir automatisch 5 Sticker kostenlos mit ins Paket.
+          </p>
+
+          <dl class="we-spec" style="margin-bottom:0">
+            <div>
+              <dt>Motiv</dt>
+              <dd>FOULNET Diamantenlogo</dd>
+            </div>
+            <div>
+              <dt>Umfang</dt>
+              <dd>5 Sticker kostenlos zu jeder Bestellung</dd>
+            </div>
+          </dl>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- HINWEISE UNTERHALB DES SHOPS -->
+    <div class="we-footer-notes rv">
+      <p class="we-bonus-note">
+        Zu jeder Bestellung gibt es 5 FOULNET-Sticker kostenlos dazu.
+      </p>
+      <p class="pay-note" id="shopShippingFooter">
+        Zahlung über Stripe, Versand (5 €) wird im Bestellvorgang berechnet.
+      </p>
+    </div>
 
   </div>
 
@@ -1876,6 +2594,69 @@ button{
 </div>
 
 <script>
+
+/* ---------- SHOP CONFIG (HIER PRODUKTDATEN & STRIPE-LINKS PFLEGEN) ---------- */
+
+var CONFIG = {
+  currency: '€',
+  shippingPrice: 5,
+  shippingNote: 'Zahlung über Stripe, Versand (5 €) wird im Bestellvorgang berechnet.',
+  prices: {
+    candle: 9,
+    candleCoaster: 15,
+    wax: 8
+  },
+  scents: {
+    candle: 'Orange-Zimt',
+    wax: 'Orange-Zimt'
+  },
+  colors: {
+    candle: 'Orange'
+  },
+  stripe: {
+    stripeWax: 'https://buy.stripe.com/6oU4gz8CEfEq53QesDbo409',
+    stripeCandle: 'https://buy.stripe.com/14A6oH4mo0Jw9k64S3bo40a',
+    stripeCandleCoaster: 'https://buy.stripe.com/eVq6oH6uwboa1REacnbo40b'
+  },
+  images: {
+    candle: 'winter-kerze-produkt.png.WEBP',
+    wax: 'winter-skatewax-produkt.png.WEBP',
+    coaster: 'winter-skatecoaster-produkt.png.WEBP',
+    sticker: 'foulnet-sticker-produkt.png.WEBP'
+  },
+  coasters: [
+    {
+      name: 'PURPLE DREAM',
+      color: 'Lila',
+      qty: 2,
+      swatchClass: 'we-swatch--purple'
+    },
+    {
+      name: 'BLACKOUT',
+      color: 'Schwarz',
+      qty: 3,
+      swatchClass: 'we-swatch--blackout'
+    },
+    {
+      name: 'BLUE SKY',
+      color: 'Blau',
+      qty: 2,
+      swatchClass: 'we-swatch--blue'
+    },
+    {
+      name: 'OG GREEN',
+      color: 'Grün',
+      qty: 1,
+      swatchClass: 'we-swatch--green'
+    },
+    {
+      name: 'SPECIAL',
+      color: 'Gemischte Ausführung (grüne Außenseiten & dunkle Bereiche)',
+      qty: 1,
+      swatchClass: 'we-swatch--special'
+    }
+  ]
+};
 
 function byId(id) {
   return document.getElementById(id);
@@ -2412,6 +3193,255 @@ window.addEventListener(
   }
 );
 
+/* ---------- SHOP WINTER EDITION LOGIK ---------- */
+
+function formatPrice(val) {
+  return val + ' ' + CONFIG.currency;
+}
+
+function isStripeReady(url) {
+  if (!url) {
+    return false;
+  }
+  if (url.indexOf('https://buy.stripe.com/') !== 0) {
+    return false;
+  }
+  if (url.indexOf('PLACEHOLDER') > -1 || url.indexOf('DEIN_') > -1) {
+    return false;
+  }
+  return true;
+}
+
+function bindShopFallback(imgId, mediaId) {
+  var im = byId(imgId);
+  var box = byId(mediaId);
+  if (!im || !box) {
+    return;
+  }
+  function markNoImg() {
+    if (box.className.indexOf('noimg') === -1) {
+      box.className += ' noimg';
+    }
+  }
+  im.addEventListener('error', markNoImg);
+  if (im.complete && im.naturalWidth === 0) {
+    markNoImg();
+  }
+}
+
+function getRarityLabel(qty) {
+  if (qty === 1) {
+    return 'UNIQUE / ONE OF ONE';
+  }
+  if (qty === 2) {
+    return 'SELTEN';
+  }
+  return 'STANDARD';
+}
+
+function renderCoasterVariants() {
+  var container = byId('coasterVariants');
+  if (!container) {
+    return;
+  }
+
+  var html = '';
+  var total = 0;
+
+  for (var i = 0; i < CONFIG.coasters.length; i++) {
+    var item = CONFIG.coasters[i];
+    total += item.qty;
+
+    var isOne = item.qty === 1;
+    var cardClass = isOne ? 'we-var we-var--one' : 'we-var';
+    var rarity = getRarityLabel(item.qty);
+
+    html += '<div class="' + cardClass + '">';
+    html += '  <div>';
+    html += '    <div class="we-var-head">';
+    html += '      <span class="we-swatch ' + item.swatchClass + '" aria-hidden="true"></span>';
+    html += '      <span class="we-rarity">' + rarity + '</span>';
+    html += '    </div>';
+    html += '    <h4 class="we-var-name" style="margin-top:14px">' + item.name + '</h4>';
+    html += '    <p class="we-var-color">' + item.color + '</p>';
+    html += '  </div>';
+    html += '  <div class="we-var-qty">';
+    html += '    <span>Auflage</span>';
+    html += '    <strong>' + item.qty + ' Stück</strong>';
+    html += '  </div>';
+    html += '</div>';
+  }
+
+  container.innerHTML = html;
+
+  var totalChip = byId('coasterTotalChip');
+  if (totalChip) {
+    totalChip.textContent = 'Insgesamt ' + total + ' Stück';
+  }
+}
+
+var selectedBundle = 'candle';
+
+function updateCandleSelection(mode) {
+  selectedBundle = mode;
+
+  var optOnly = byId('optCandleOnly');
+  var optCombo = byId('optCandleCoaster');
+  var priceEl = byId('candleActivePrice');
+  var btnEl = byId('buyCandleBtn');
+  var btnTextEl = byId('buyCandleText');
+  var statusEl = byId('statusCandle');
+
+  if (statusEl) {
+    statusEl.className = 'we-status';
+    statusEl.textContent = '';
+  }
+
+  if (mode === 'combo') {
+    optOnly.className = 'we-opt';
+    optOnly.setAttribute('aria-pressed', 'false');
+    optCombo.className = 'we-opt active';
+    optCombo.setAttribute('aria-pressed', 'true');
+
+    priceEl.textContent = formatPrice(CONFIG.prices.candleCoaster);
+    btnTextEl.textContent = 'Set kaufen';
+    btnEl.href = CONFIG.stripe.stripeCandleCoaster;
+  } else {
+    optOnly.className = 'we-opt active';
+    optOnly.setAttribute('aria-pressed', 'true');
+    optCombo.className = 'we-opt';
+    optCombo.setAttribute('aria-pressed', 'false');
+
+    priceEl.textContent = formatPrice(CONFIG.prices.candle);
+    btnTextEl.textContent = 'Kerze kaufen';
+    btnEl.href = CONFIG.stripe.stripeCandle;
+  }
+}
+
+function bindCheckoutGuard(btnId, statusId) {
+  var btn = byId(btnId);
+  var status = byId(statusId);
+  if (!btn || !status) {
+    return;
+  }
+
+  btn.addEventListener('click', function (e) {
+    var href = btn.getAttribute('href');
+    if (!isStripeReady(href)) {
+      e.preventDefault();
+      status.textContent = 'Der Stripe-Checkout für diesen Artikel wird aktuell noch eingerichtet. Schau gleich nochmal vorbei.';
+      status.className = 'we-status show';
+    }
+  });
+}
+
+function initShop() {
+  var imgCandle = byId('imgCandle');
+  var imgWax = byId('imgWax');
+  var imgCoaster = byId('imgCoaster');
+  var imgSticker = byId('imgSticker');
+
+  if (imgCandle) {
+    imgCandle.src = CONFIG.images.candle;
+  }
+  if (imgWax) {
+    imgWax.src = CONFIG.images.wax;
+  }
+  if (imgCoaster) {
+    imgCoaster.src = CONFIG.images.coaster;
+  }
+  if (imgSticker) {
+    imgSticker.src = CONFIG.images.sticker;
+  }
+
+  bindShopFallback('imgCandle', 'mediaCandle');
+  bindShopFallback('imgWax', 'mediaWax');
+  bindShopFallback('imgCoaster', 'mediaCoaster');
+  bindShopFallback('imgSticker', 'mediaSticker');
+
+  var specCandleScent = byId('specCandleScent');
+  var specCandleColor = byId('specCandleColor');
+  var specWaxScent = byId('specWaxScent');
+
+  if (specCandleScent) {
+    specCandleScent.textContent = CONFIG.scents.candle;
+  }
+  if (specCandleColor) {
+    specCandleColor.textContent = CONFIG.colors.candle;
+  }
+  if (specWaxScent) {
+    specWaxScent.textContent = CONFIG.scents.wax;
+  }
+
+  var optPriceCandle = byId('optPriceCandle');
+  var optPriceCombo = byId('optPriceCombo');
+  var waxActivePrice = byId('waxActivePrice');
+  var buyWaxBtn = byId('buyWaxBtn');
+  var candleShipNote = byId('candleShipNote');
+  var waxShipNote = byId('waxShipNote');
+  var shopShippingFooter = byId('shopShippingFooter');
+
+  if (optPriceCandle) {
+    optPriceCandle.textContent = formatPrice(CONFIG.prices.candle);
+  }
+  if (optPriceCombo) {
+    optPriceCombo.textContent = formatPrice(CONFIG.prices.candleCoaster);
+  }
+  if (waxActivePrice) {
+    waxActivePrice.textContent = formatPrice(CONFIG.prices.wax);
+  }
+  if (buyWaxBtn) {
+    buyWaxBtn.href = CONFIG.stripe.stripeWax;
+  }
+  if (candleShipNote) {
+    candleShipNote.textContent = '+ ' + formatPrice(CONFIG.shippingPrice) + ' Versand';
+  }
+  if (waxShipNote) {
+    waxShipNote.textContent = '+ ' + formatPrice(CONFIG.shippingPrice) + ' Versand';
+  }
+  if (shopShippingFooter) {
+    shopShippingFooter.textContent = CONFIG.shippingNote;
+  }
+
+  renderCoasterVariants();
+  updateCandleSelection('candle');
+
+  var optOnly = byId('optCandleOnly');
+  var optCombo = byId('optCandleCoaster');
+
+  if (optOnly) {
+    optOnly.addEventListener('click', function () {
+      updateCandleSelection('candle');
+    });
+  }
+
+  if (optCombo) {
+    optCombo.addEventListener('click', function () {
+      updateCandleSelection('combo');
+    });
+  }
+
+  var selectComboBtn = byId('selectComboFromCoaster');
+  if (selectComboBtn) {
+    selectComboBtn.addEventListener('click', function () {
+      updateCandleSelection('combo');
+      var candleCard = byId('prod-candle');
+      if (candleCard && candleCard.scrollIntoView) {
+        candleCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      var buyBtn = byId('buyCandleBtn');
+      if (buyBtn) {
+        buyBtn.focus();
+      }
+    });
+  }
+
+  bindCheckoutGuard('buyCandleBtn', 'statusCandle');
+  bindCheckoutGuard('buyWaxBtn', 'statusWax');
+}
+
+initShop();
+
 /* ---------- LIGHTBOX ---------- */
 
 var lb =
@@ -2472,17 +3502,17 @@ lb.addEventListener(
   closeLb
 );
 
-var waxBtn = byId('waxBtn');
-if (waxBtn) {
-  waxBtn.addEventListener(
-    'click',
-    function () {
-      var im = byId('waxImg');
-      if (im) {
+var zoomBtns = document.querySelectorAll('[data-zoom]');
+for (var z = 0; z < zoomBtns.length; z++) {
+  (function (btn) {
+    btn.addEventListener('click', function () {
+      var targetId = btn.getAttribute('data-zoom');
+      var im = byId(targetId);
+      if (im && im.src) {
         openLb(im.src, im.alt);
       }
-    }
-  );
+    });
+  })(zoomBtns[z]);
 }
 
 /* ---------- LEGAL OVERLAYS ---------- */
